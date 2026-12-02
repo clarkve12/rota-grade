@@ -57,6 +57,15 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-size:22px;color:var(--mut)}
 details[open] summary::after{content:"–"}
 .dbody{padding:0 14px 14px;display:grid;gap:14px}
+.guia{gap:8px}.gintro{margin:0;color:var(--mut);font-size:14px}
+.gfase{display:flex;align-items:center;gap:10px;margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--acc);color:#fff;font-size:15px}
+.gfase small{opacity:.85;font-weight:500;font-size:12.5px}
+.gnum{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--acc);font-weight:800;font-size:14px;flex:0 0 auto}
+.gstep{display:flex;gap:12px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.gic{flex:0 0 40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:22px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.gstep b{font-size:15px}.gstep p{margin:3px 0 0;font-size:14px;line-height:1.45;color:var(--ink)}
+.gfaq{margin:4px 0 0;padding-left:18px;font-size:14px;line-height:1.5}.gfaq li{margin-top:4px}
+
 h3{font-size:14px;margin:0 0 8px;color:var(--sup);font-weight:700}
 .note{font-size:13px;color:var(--mut);margin:6px 0 0}
 ol{padding-left:20px;margin:0}ol li{margin-bottom:6px}
@@ -325,19 +334,48 @@ html.gated #gate{display:flex}html.gated body{overflow:hidden}
     </div>
   </details>
 
-  <details>
-    <summary>Como usar no FIMI Navi</summary>
-    <div class="dbody"><ol>
-      <li>No local do voo, toque em <b>Onde estou</b>: o mapa centraliza e o H fica na sua posição.</li>
-      <li>Sem internet: use o mapa que você salvou antes (veja Opções avançadas → Mapa offline) ou caminhe até cada canto do terreno e toque em <b>+ Canto no GPS</b>.</li>
-      <li>Para abrir sem internet, instale: Chrome → ⋮ → <b>Instalar app</b> (ou Adicionar à tela inicial), com internet pelo menos uma vez.</li>
-      <li>Marque os cantos da área, ajuste altura e velocidade e baixe o KML. Se a área precisar de mais de uma bateria, baixe uma parte para cada bateria e voe na ordem.</li>
-      <li>No app: Voo inteligente → Ponto de referência → História → <b>Importar rotas</b> → pasta Download. A rota aparece em <b>Favorito</b>.</li>
-      <li>Conecte o drone, espere o GPS fixar e abra a rota. Confira os pontos antes de executar.</li>
-      <li>Antes de iniciar, incline a câmera manualmente para −90° (o drone não aplica o ângulo da rota) e, no FIMI Navi, ligue “Foto com lapso de tempo” no intervalo indicado.</li>
-      <li>Voo cruzado: faça todas as baterias de uma direção e depois as da outra. Para ortomosaico mantenha a câmera em −90°; para modelo 3D e fachadas, inclinar manualmente para −60° a −70° nas direções cruzadas ajuda bastante.</li>
-      <li>Para editar depois, toque em <b>Abrir KML para editar</b> e escolha um KML gerado aqui: área e ajustes voltam como estavam.</li>
-    </ol></div>
+  <details id="guia">
+    <summary><span>📘 Como usar — passo a passo até o FIMI Navi</span></summary>
+    <div class="dbody guia">
+      <p class="gintro">Do planejamento em casa até o drone no ar. Toque nos títulos coloridos para seguir as etapas na ordem.</p>
+
+      <div class="gfase"><span class="gnum">1</span><b>Antes de ir a campo</b><small>em casa, com internet</small></div>
+      <div class="gstep"><span class="gic">📲</span><div><b>Instale o Fimapa</b><p>No Chrome: ⋮ → <b>Instalar app</b> (ou Adicionar à tela inicial). Abra uma vez com internet: depois ele funciona sem sinal.</p></div></div>
+      <div class="gstep"><span class="gic">🗺️</span><div><b>Salve o mapa da área</b><p>Vá até o terreno no mapa e dê zoom até o nível que vai usar, em <b>Satélite</b> e <b>Satélite 2</b>. Tudo o que você olhar fica guardado para usar offline (Opções avançadas → Mapa offline).</p></div></div>
+      <div class="gstep"><span class="gic">☁️</span><div><b>Entre com Google</b><p>Em Projetos → Nuvem e equipe. Os projetos ficam salvos na nuvem, aparecem em todos os seus aparelhos e podem ser <b>compartilhados</b> por e-mail com a equipe.</p></div></div>
+
+      <div class="gfase"><span class="gnum">2</span><b>Planeje o voo</b></div>
+      <div class="gstep"><span class="gic">✏️</span><div><b>Marque a área</b><p>Com <b>Área</b> ativo, toque em cada canto do terreno. <b>Segure o dedo</b> para abrir a lupa e acertar o ponto. Em campo, ande até cada canto e toque em <b>+ Canto no GPS</b>. Errou? <b>Desfazer</b> ou <b>Limpar</b>.</p></div></div>
+      <div class="gstep"><span class="gic">🛰️</span><div><b>Confira o SIGEF</b><p>Ao fechar a área, o Fimapa consulta o INCRA e avisa se ela <b>sobrepõe ou encosta</b> em parcelas certificadas, que aparecem tracejadas em vermelho. Com <b>ⓘ Parcela</b>, toque numa parcela para ver nome, matrícula, SNCR e o código.</p></div></div>
+      <div class="gstep"><span class="gic" style="font-weight:800;font-size:20px;color:var(--acc)">H</span><div><b>Marque a decolagem (H)</b><p>Toque em <b>Marcar H</b> e no ponto de onde o drone vai subir, ou use <b>Onde estou</b> no local para o H ficar na sua posição.</p></div></div>
+      <div class="gstep"><span class="gic">🎚️</span><div><b>Altura, velocidade e direções</b><p>Escolha uma <b>predefinição de ortofoto</b> (30, 40, 50 ou 60 m) ou arraste a barra de altura: a velocidade acompanha. Em Direções de voo, use <b>Cruzada</b> para modelo 3D e fachadas.</p></div></div>
+      <div class="gstep"><span class="gic">⛰️</span><div><b>Relevo</b><p>Se aparecer aviso de desnível, ative <b>Compensar relevo</b> (Opções avançadas → Relevo) para manter a mesma altura sobre o chão.</p></div></div>
+      <div class="gstep"><span class="gic">🎯</span><div><b>Pontos de controle (RTK)</b><p>Escolha 5, 7 ou 9 pontos, arraste no mapa se precisar e baixe o <b>CSV</b> (com UTM) para a controladora ou o <b>KML</b> dos pontos.</p></div></div>
+      <div class="gstep"><span class="gic">▶️</span><div><b>Simule e salve</b><p><b>▶ Simular voo no mapa</b> mostra o caminho do drone. Depois toque em <b>Salvar projeto</b>. O botão <b>⛶</b> do mapa abre a tela cheia.</p></div></div>
+
+      <div class="gfase"><span class="gnum">3</span><b>Leve a rota para o FIMI Navi</b></div>
+      <div class="gstep"><span class="gic">⬇️</span><div><b>Baixe um KML por bateria</b><p>Toque no botão de cada bateria: o arquivo vai para a pasta <b>Download</b> com o nome do projeto e a bateria, por exemplo <i>Fazenda_Sul_30m-2,5ms_bat1de3</i>.</p></div></div>
+      <div class="gstep"><span class="gic">📂</span><div><b>Importe no app</b><p>FIMI Navi → <b>Voo inteligente</b> → <b>Ponto de referência</b> → <b>História</b> → <b>Importar rotas</b> → pasta Download. As rotas aparecem na aba <b>Favorito</b>.</p></div></div>
+
+      <div class="gfase"><span class="gnum">4</span><b>No campo, antes de decolar</b></div>
+      <div class="gstep"><span class="gic">📡</span><div><b>Conecte e espere o GPS</b><p>Ligue o drone, conecte o controle e espere o GPS fixar. Abra a rota da bateria da vez em Favorito e <b>confira os pontos no mapa</b>.</p></div></div>
+      <div class="gstep"><span class="gic">🎥</span><div><b>Câmera a −90°</b><p>Incline a câmera <b>manualmente</b> para −90° (olhando para baixo). O drone não aplica o ângulo que vai no KML.</p></div></div>
+      <div class="gstep"><span class="gic">⏱️</span><div><b>Foto com lapso de tempo</b><p>No FIMI Navi, ligue <b>Foto com lapso de tempo</b> no intervalo que o Fimapa indica (o app tem 2, 5, 10, 30 e 60 s). O intervalo <b>não vai no KML</b>.</p></div></div>
+
+      <div class="gfase"><span class="gnum">5</span><b>Durante e depois do voo</b></div>
+      <div class="gstep"><span class="gic">🔋</span><div><b>Voe as baterias na ordem</b><p>Uma rota por bateria, na ordem das cores. No voo cruzado, faça todas as baterias de uma direção e depois as da outra. Para ortomosaico, câmera a −90°; para 3D, −60° a −70° nas direções cruzadas.</p></div></div>
+      <div class="gstep"><span class="gic">🧮</span><div><b>Calibre a bateria</b><p>Depois de um voo real, informe o tempo voado e quanto da bateria foi gasto (Opções avançadas → Bateria → Calibrar). As próximas divisões ficam mais precisas.</p></div></div>
+      <div class="gstep"><span class="gic">📄</span><div><b>Relatório e ficha do operador</b><p><b>Gerar relatório (PDF)</b> traz o mapa, os parâmetros, as baterias na ordem, os pontos de controle e a ficha passo a passo para quem vai pilotar.</p></div></div>
+      <div class="gstep"><span class="gic">↩️</span><div><b>Continuar depois</b><p>O Fimapa abre sempre com um projeto novo. Use <b>Retomar último trabalho</b>, escolha um projeto salvo ou toque em <b>Abrir KML para editar</b> com um KML gerado aqui.</p></div></div>
+
+      <div class="gfase"><span class="gnum">?</span><b>Se algo der errado</b></div>
+      <ul class="gfaq">
+        <li><b>A rota não aparece no app:</b> confira se importou da pasta <b>Download</b> e procure na aba <b>Favorito</b>.</li>
+        <li><b>Aviso de espaçamento menor que 10 m:</b> suba a altura ou reduza a sobreposição lateral.</li>
+        <li><b>Sem internet no campo:</b> o mapa salvo antes continua aparecendo. A consulta ao SIGEF e o relevo esperam a conexão voltar.</li>
+        <li><b>Lapso menor que 2 s:</b> o FIMI Navi não tem essa opção. Reduza a velocidade.</li>
+      </ul>
+    </div>
   </details>
 </main>
 <div id="toast"></div>
